@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ideias de Negócios Milionários — Área VIP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#04050a; --bg-1:#0a0c14; --bg-2:#0f1220;
+  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.075);
+  --border:rgba(255,255,255,.08); --border-strong:rgba(255,255,255,.16);
+  --txt-1:#fff; --txt-2:rgba(255,255,255,.72); --txt-3:rgba(255,255,255,.45); --txt-4:rgba(255,255,255,.28);
+  --a1:#7c3aed; --a2:#06b6d4; --a3:#ec4899; --a4:#f59e0b; --a5:#10b981;
+  --grad-primary:linear-gradient(135deg,#7c3aed 0%,#06b6d4 50%,#ec4899 100%);
+  --grad-gold:linear-gradient(135deg,#fde68a 0%,#f59e0b 45%,#d97706 100%);
+  --grad-emerald:linear-gradient(135deg,#10b981,#06b6d4);
+  --grad-aurora:linear-gradient(120deg,#7c3aed,#06b6d4,#ec4899,#f59e0b,#7c3aed);
+  --shadow-lg:0 20px 60px -20px rgba(0,0,0,.8);
+  --r-s:10px; --r-m:16px; --r-l:24px; --r-xl:32px;
+  --ease:cubic-bezier(.22,1,.36,1); --ease-out:cubic-bezier(.16,1,.3,1); --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --sidebar-w:260px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg-0);color:var(--txt-1);
+  overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:-.011em;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,textarea,select{font-family:inherit;}
+::selection{background:rgba(124,58,237,.5);color:#fff;}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.18);}
+
+/* ============ AURORA BG ============ */
+.aurora-bg{position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:radial-gradient(ellipse at top,#0d0a1f 0%,#04050a 55%);}
+.aurora-blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform;mix-blend-mode:screen;}
+.b1{width:520px;height:520px;background:#7c3aed;top:-180px;left:-140px;animation:fA 22s ease-in-out infinite;}
+.b2{width:600px;height:600px;background:#06b6d4;top:-220px;right:-200px;animation:fB 26s ease-in-out infinite;}
+.b3{width:480px;height:480px;background:#ec4899;bottom:-200px;left:22%;animation:fC 24s ease-in-out infinite;}
+.b4{width:400px;height:400px;background:#f59e0b;bottom:-160px;right:10%;animation:fA 30s ease-in-out infinite reverse;}
+@keyframes fA{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(60px,40px) scale(1.15);}}
+@keyframes fB{0%,100%{transform:translate(0,0) scale(1.1);}50%{transform:translate(-70px,50px) scale(.9);}}
+@keyframes fC{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(40px,-60px) scale(1.2);}}
+.grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%);}
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.03;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* ============ LOGIN ============ */
+#login{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:24px;transition:opacity .7s var(--ease),visibility .7s;}
+#login.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.login-card{position:relative;width:min(460px,100%);padding:44px 36px 36px;
+  background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid var(--border-strong);border-radius:var(--r-xl);
+  backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  box-shadow:0 40px 100px -30px rgba(124,58,237,.6), inset 0 1px 0 rgba(255,255,255,.15);
+  animation:loginIn .9s var(--ease-out);}
+@keyframes loginIn{from{opacity:0;transform:translateY(30px) scale(.96);}to{opacity:1;transform:translateY(0) scale(1);}}
+.login-card::before{content:'';position:absolute;inset:-2px;border-radius:inherit;padding:2px;
+  background:var(--grad-aurora);background-size:300% 300%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;animation:auroraShift 8s ease infinite;opacity:.6;pointer-events:none;}
+@keyframes auroraShift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.login-logo{width:64px;height:64px;border-radius:18px;margin:0 auto 20px;background:var(--grad-gold);
+  display:grid;place-items:center;box-shadow:0 14px 40px -10px rgba(245,158,11,.9), inset 0 1px 0 rgba(255,255,255,.4);
+  animation:pulseGlow 3s ease-in-out infinite;}
+.login-logo svg{width:34px;height:34px;color:#1a1a1a;}
+@keyframes pulseGlow{0%,100%{box-shadow:0 14px 40px -10px rgba(245,158,11,.9), inset 0 1px 0 rgba(255,255,255,.4);}
+  50%{box-shadow:0 14px 60px -6px rgba(245,158,11,1), inset 0 1px 0 rgba(255,255,255,.5);}}
+.login-title{font-size:22px;font-weight:800;text-align:center;letter-spacing:-.03em;margin-bottom:6px;line-height:1.2;}
+.login-title .grad{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.login-sub{font-size:12.5px;color:var(--txt-3);text-align:center;margin-bottom:28px;line-height:1.5;}
+.login-label{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--txt-3);margin-bottom:8px;display:block;}
+.login-input-wrap{position:relative;margin-bottom:16px;}
+.login-input{width:100%;padding:14px 16px 14px 46px;border-radius:14px;background:rgba(0,0,0,.35);
+  border:1px solid var(--border);color:#fff;font-size:15px;outline:none;transition:all .35s var(--ease);letter-spacing:.1em;}
+.login-input:focus{border-color:rgba(245,158,11,.7);box-shadow:0 0 0 4px rgba(245,158,11,.15),0 0 30px -8px rgba(245,158,11,.7);}
+.login-input::placeholder{color:var(--txt-4);letter-spacing:normal;}
+.login-input-wrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--txt-3);pointer-events:none;}
+.login-input-wrap.error .login-input{border-color:rgba(239,68,68,.7);animation:shake .45s;}
+@keyframes shake{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-8px);}40%,80%{transform:translateX(8px);}}
+.login-error{display:none;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;margin-bottom:16px;
+  background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fca5a5;font-size:12.5px;font-weight:600;}
+.login-error.show{display:flex;animation:errorIn .4s var(--ease-spring);}
+@keyframes errorIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.login-error svg{width:16px;height:16px;flex-shrink:0;}
+.login-btn{width:100%;padding:14px;border-radius:14px;background:var(--grad-gold);color:#1a1a1a;
+  font-size:14px;font-weight:800;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .35s var(--ease);box-shadow:0 10px 30px -10px rgba(245,158,11,.9);position:relative;overflow:hidden;}
+.login-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-100%);transition:transform .6s;}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(245,158,11,1);}
+.login-btn:hover::after{transform:translateX(100%);}
+.login-btn svg{width:16px;height:16px;}
+.login-foot{margin-top:22px;text-align:center;font-size:11px;color:var(--txt-4);letter-spacing:.04em;}
+.login-foot b{color:var(--a4);}
+
+/* ============ APP ============ */
+.app{position:relative;z-index:2;display:grid;grid-template-columns:var(--sidebar-w) 1fr;
+  height:100vh;width:100vw;opacity:0;transition:opacity .6s var(--ease);}
+.app.visible{opacity:1;}
+
+/* ============ SIDEBAR ============ */
+.sidebar{display:flex;flex-direction:column;padding:24px 16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
+  border-right:1px solid var(--border);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  overflow-y:auto;overflow-x:hidden;position:relative;}
+.sidebar::after{content:'';position:absolute;top:0;right:0;width:1px;height:100%;
+  background:linear-gradient(180deg,transparent,rgba(245,158,11,.5),rgba(124,58,237,.5),transparent);}
+.brand{display:flex;align-items:center;gap:12px;padding:8px 12px 24px;}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:var(--grad-gold);display:grid;place-items:center;
+  flex-shrink:0;box-shadow:0 8px 24px -8px rgba(245,158,11,.8), inset 0 1px 0 rgba(255,255,255,.4);
+  animation:pulseGlow 4s ease-in-out infinite;}
+.brand-mark svg{width:22px;height:22px;color:#1a1a1a;}
+.brand-text{display:flex;flex-direction:column;line-height:1.1;}
+.brand-text b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;}
+.brand-text span{font-size:9.5px;font-weight:700;letter-spacing:.18em;color:var(--a4);text-transform:uppercase;}
+.nav-label{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--txt-4);padding:12px 14px 8px;}
+.nav-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;
+  font-size:13.5px;font-weight:500;color:var(--txt-2);cursor:pointer;position:relative;
+  transition:all .35s var(--ease);margin-bottom:2px;overflow:hidden;}
+.nav-item svg{width:18px;height:18px;flex-shrink:0;opacity:.7;transition:all .35s var(--ease);}
+.nav-item:hover{color:var(--txt-1);background:var(--glass);}
+.nav-item:hover svg{opacity:1;transform:scale(1.1);}
+.nav-item.active{color:#fff;background:linear-gradient(135deg,rgba(245,158,11,.25),rgba(124,58,237,.12));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 8px 24px -12px rgba(245,158,11,.8);}
+.nav-item.active svg{opacity:1;}
+.nav-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;border-radius:0 4px 4px 0;
+  background:var(--grad-gold);box-shadow:0 0 12px var(--a4);}
+.nav-badge{margin-left:auto;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;
+  background:var(--grad-gold);color:#1a1a1a;box-shadow:0 4px 12px -4px rgba(245,158,11,.8);}
+.sidebar-footer{margin-top:auto;padding-top:20px;border-top:1px solid var(--border);}
+.user-chip{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;
+  background:var(--glass);border:1px solid var(--border);cursor:pointer;transition:all .35s var(--ease);}
+.user-chip:hover{background:var(--glass-2);border-color:var(--border-strong);}
+.avatar{width:34px;height:34px;border-radius:10px;background:var(--grad-gold);display:grid;place-items:center;
+  font-weight:800;font-size:13px;color:#1a1a1a;box-shadow:0 6px 16px -6px rgba(245,158,11,.8);flex-shrink:0;}
+.user-chip .info{flex:1;min-width:0;}
+.user-chip b{display:block;font-size:12.5px;font-weight:700;}
+.user-chip span{display:block;font-size:10.5px;color:var(--a4);font-weight:600;}
+.logout-btn{margin-top:10px;width:100%;padding:10px;border-radius:12px;
+  background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#fca5a5;
+  font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .35s var(--ease);}
+.logout-btn:hover{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.5);color:#fff;}
+.logout-btn svg{width:14px;height:14px;}
+
+/* ============ MAIN ============ */
+.main{display:flex;flex-direction:column;overflow:hidden;position:relative;}
+.topbar{display:flex;align-items:center;gap:16px;padding:20px 32px;border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(10,12,20,.6),transparent);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);flex-shrink:0;}
+.greet{flex:1;min-width:0;}
+.greet h1{font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.2;}
+.greet p{font-size:12.5px;color:var(--txt-3);margin-top:2px;}
+.grad{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.grad-v{background:var(--grad-primary);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.search-trigger{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:12px;
+  background:var(--glass);border:1px solid var(--border);font-size:13px;color:var(--txt-3);
+  min-width:220px;cursor:pointer;transition:all .35s var(--ease);}
+.search-trigger:hover{background:var(--glass-2);border-color:var(--border-strong);color:var(--txt-2);}
+.search-trigger svg{width:16px;height:16px;}
+.search-trigger kbd{margin-left:auto;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;
+  background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--txt-2);font-family:inherit;}
+.icon-btn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;position:relative;
+  background:var(--glass);border:1px solid var(--border);transition:all .35s var(--ease);flex-shrink:0;}
+.icon-btn svg{width:18px;height:18px;color:var(--txt-2);transition:all .35s var(--ease);}
+.icon-btn:hover{background:var(--glass-2);border-color:var(--border-strong);transform:translateY(-2px);}
+.icon-btn:hover svg{color:#fff;}
+.icon-btn .dot{position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;
+  background:var(--a3);border:2px solid var(--bg-1);box-shadow:0 0 10px var(--a3);animation:pulseDot 2s infinite;}
+@keyframes pulseDot{0%,100%{transform:scale(1);}50%{transform:scale(1.25);}}
+
+/* ============ CONTENT ============ */
+.content{flex:1;overflow-y:auto;overflow-x:hidden;padding:28px 32px 48px;scroll-behavior:smooth;}
+.page{display:none;animation:fadeUp .6s var(--ease-out);}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap;}
+.section-head h2{font-size:16px;font-weight:700;letter-spacing:-.02em;}
+.section-head p{font-size:12px;color:var(--txt-3);margin-top:2px;}
+
+/* ============ CARDS ============ */
+.card{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  border:1px solid var(--border);border-radius:var(--r-l);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:22px;overflow:hidden;
+  transition:all .5s var(--ease);}
+.card::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 40%,transparent 60%,rgba(255,255,255,.08));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7;}
+.card:hover{border-color:var(--border-strong);transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+
+/* ============ HERO ============ */
+.hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;margin-bottom:24px;}
+@media (max-width:1100px){.hero-grid{grid-template-columns:1fr;}}
+.vip-card{position:relative;border-radius:var(--r-xl);padding:26px;min-height:230px;
+  background:radial-gradient(120% 120% at 0% 0%,rgba(245,158,11,.5),transparent 55%),
+    radial-gradient(120% 120% at 100% 100%,rgba(124,58,237,.5),transparent 55%),
+    radial-gradient(120% 120% at 100% 0%,rgba(236,72,153,.35),transparent 50%),
+    linear-gradient(135deg,#1a1206 0%,#04050a 100%);
+  border:1px solid rgba(255,255,255,.12);overflow:hidden;transform-style:preserve-3d;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+  box-shadow:0 30px 80px -30px rgba(245,158,11,.7), inset 0 1px 0 rgba(255,255,255,.15);
+  cursor:pointer;will-change:transform;}
+.vip-card::before{content:'';position:absolute;inset:0;background:var(--grad-aurora);background-size:300% 300%;
+  opacity:.14;mix-blend-mode:overlay;animation:auroraShift 12s ease infinite;pointer-events:none;}
+.vip-card-inner{position:relative;z-index:2;transform:translateZ(30px);}
+.vip-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:26px;}
+.vip-chip{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:20px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:10px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;backdrop-filter:blur(10px);}
+.vip-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--a5);box-shadow:0 0 10px var(--a5);}
+.vip-logo{font-size:11px;font-weight:900;letter-spacing:.2em;color:var(--txt-2);}
+.vip-name{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px;
+  background:linear-gradient(135deg,#fff,#fde68a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.vip-meta{font-size:11.5px;color:var(--txt-3);letter-spacing:.05em;}
+.vip-number{font-family:'Inter',monospace;font-size:15px;font-weight:600;letter-spacing:.14em;
+  margin-top:18px;color:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:space-between;}
+.vip-tier{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.12em;
+  background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.vip-tier svg{width:14px;height:14px;}
+.vip-card-shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 45%);
+  opacity:0;transition:opacity .4s;mix-blend-mode:overlay;}
+.vip-card:hover .vip-card-shine{opacity:1;}
+.stats-mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:100%;}
+.stat-mini{padding:18px;border-radius:var(--r-m);
+  background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;transition:all .4s var(--ease);}
+.stat-mini:hover{transform:translateY(-3px);border-color:var(--border-strong);}
+.stat-mini::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--grad-gold);opacity:.6;}
+.stat-mini .lbl{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-3);}
+.stat-mini .val{font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1;}
+.stat-mini .val small{font-size:13px;font-weight:600;color:var(--txt-3);}
+.stat-mini .delta{font-size:11px;font-weight:600;color:var(--a5);display:flex;align-items:center;gap:3px;}
+
+/* ============ LEVEL ============ */
+.level-card{padding:24px;margin-bottom:24px;}
+.level-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;flex-wrap:wrap;}
+.level-info{display:flex;align-items:center;gap:14px;}
+.level-badge{width:52px;height:52px;border-radius:14px;background:var(--grad-gold);
+  display:grid;place-items:center;font-size:20px;font-weight:900;color:#1a1a1a;
+  box-shadow:0 10px 30px -10px rgba(245,158,11,.9), inset 0 1px 0 rgba(255,255,255,.4);
+  position:relative;flex-shrink:0;}
+.level-badge::after{content:'';position:absolute;inset:-4px;border-radius:18px;
+  border:1px solid rgba(245,158,11,.4);animation:rotateRing 8s linear infinite;}
+@keyframes rotateRing{to{transform:rotate(360deg);}}
+.level-info h3{font-size:15px;font-weight:700;}
+.level-info p{font-size:12px;color:var(--txt-3);margin-top:2px;}
+.level-xp{text-align:right;}
+.level-xp b{font-size:20px;font-weight:800;letter-spacing:-.02em;}
+.level-xp span{display:block;font-size:11px;color:var(--txt-3);}
+.progress-bar{height:10px;border-radius:20px;background:rgba(255,255,255,.06);overflow:hidden;
+  position:relative;box-shadow:inset 0 0 0 1px var(--border);}
+.progress-fill{height:100%;border-radius:20px;position:relative;background:var(--grad-gold);
+  width:0%;transition:width 1.6s var(--ease-out);box-shadow:0 0 20px rgba(245,158,11,.8);}
+.progress-fill::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+  animation:shimmer 2.4s infinite;}
+@keyframes shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.level-milestones{display:flex;justify-content:space-between;margin-top:10px;font-size:10.5px;color:var(--txt-3);font-weight:600;}
+
+/* ============ QUICK GRID ============ */
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:24px;}
+.quick-action{padding:20px 16px;border-radius:var(--r-m);
+  background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid var(--border);display:flex;flex-direction:column;gap:12px;
+  cursor:pointer;position:relative;overflow:hidden;transition:all .4s var(--ease);text-align:left;}
+.quick-action:hover{transform:translateY(-4px);border-color:var(--border-strong);
+  box-shadow:0 20px 40px -20px rgba(245,158,11,.6);}
+.quick-action:hover .qa-icon{transform:scale(1.1) rotate(-6deg);}
+.qa-icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);transition:all .4s var(--ease);}
+.qa-icon svg{width:18px;height:18px;}
+.quick-action b{font-size:13px;font-weight:700;}
+.quick-action span{font-size:11px;color:var(--txt-3);}
+
+/* ============ LIBRARY / IDEAS ============ */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.chip{padding:8px 14px;border-radius:20px;background:var(--glass);border:1px solid var(--border);
+  font-size:12px;font-weight:600;color:var(--txt-2);cursor:pointer;transition:all .3s var(--ease);}
+.chip:hover{background:var(--glass-2);color:#fff;}
+.chip.active{background:var(--grad-gold);color:#1a1a1a;border-color:transparent;
+  box-shadow:0 6px 18px -6px rgba(245,158,11,.9);}
+.ideas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.idea{position:relative;padding:20px;border-radius:var(--r-l);
+  background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  border:1px solid var(--border);cursor:pointer;transition:all .4s var(--ease);overflow:hidden;}
+.idea:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:0 24px 50px -24px rgba(245,158,11,.5);}
+.idea-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;gap:10px;}
+.idea-emoji{font-size:28px;line-height:1;}
+.idea-fav{width:32px;height:32px;border-radius:10px;background:var(--glass);border:1px solid var(--border);
+  display:grid;place-items:center;cursor:pointer;transition:all .3s var(--ease);flex-shrink:0;}
+.idea-fav:hover{background:var(--glass-2);transform:scale(1.1);}
+.idea-fav.active{background:var(--grad-gold);border-color:transparent;}
+.idea-fav svg{width:14px;height:14px;color:var(--txt-2);transition:all .3s;}
+.idea-fav.active svg{color:#1a1a1a;fill:#1a1a1a;}
+.idea h3{font-size:14px;font-weight:700;margin-bottom:6px;letter-spacing:-.02em;}
+.idea p{font-size:12px;color:var(--txt-3);line-height:1.55;margin-bottom:14px;}
+.idea-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.idea-tag{font-size:9.5px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:6px;text-transform:uppercase;
+  background:rgba(124,58,237,.2);color:#c4b5fd;border:1px solid rgba(124,58,237,.35);}
+.idea-tag.gold{background:rgba(245,158,11,.2);color:#fcd34d;border-color:rgba(245,158,11,.35);}
+.idea-tag.green{background:rgba(16,185,129,.2);color:#6ee7b7;border-color:rgba(16,185,129,.35);}
+.idea-meta{display:flex;justify-content:space-between;align-items:center;padding-top:12px;
+  border-top:1px solid var(--border);font-size:11px;color:var(--txt-3);}
+.idea-meta b{color:var(--a5);font-weight:800;}
+
+/* ============ CALCULATOR ============ */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media (max-width:800px){.calc-grid{grid-template-columns:1fr;}}
+.calc-field{margin-bottom:14px;}
+.calc-field label{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--txt-3);margin-bottom:6px;}
+.calc-field input,.calc-field select{width:100%;padding:11px 14px;border-radius:11px;
+  background:rgba(0,0,0,.35);border:1px solid var(--border);color:#fff;font-size:13px;outline:none;
+  transition:all .3s var(--ease);}
+.calc-field input:focus,.calc-field select:focus{border-color:rgba(245,158,11,.6);box-shadow:0 0 0 3px rgba(245,158,11,.15);}
+.calc-result{padding:24px;border-radius:var(--r-l);
+  background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(16,185,129,.03));
+  border:1px solid rgba(16,185,129,.3);}
+.calc-result h3{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--a5);margin-bottom:12px;}
+.calc-result .big{font-size:34px;font-weight:900;letter-spacing:-.04em;line-height:1;
+  background:var(--grad-emerald);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.calc-result .sub{font-size:12px;color:var(--txt-3);margin-top:6px;}
+.calc-breakdown{margin-top:16px;padding-top:16px;border-top:1px solid var(--border);}
+.calc-breakdown-row{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;color:var(--txt-2);}
+.calc-breakdown-row b{font-weight:700;}
+
+/* ============ AI ============ */
+.ai-hero{padding:32px;border-radius:var(--r-xl);
+  background:radial-gradient(120% 120% at 0% 0%,rgba(245,158,11,.35),transparent 55%),
+    radial-gradient(120% 120% at 100% 100%,rgba(124,58,237,.3),transparent 55%),
+    linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.01));
+  border:1px solid var(--border);position:relative;overflow:hidden;margin-bottom:20px;}
+.ai-hero::before{content:'';position:absolute;top:-50%;right:-10%;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(245,158,11,.4),transparent 70%);
+  filter:blur(40px);animation:fA 18s ease-in-out infinite;}
+.ai-hero-inner{position:relative;z-index:2;}
+.ai-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:20px;
+  background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.4);
+  font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fcd34d;margin-bottom:14px;}
+.ai-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--a4);box-shadow:0 0 10px var(--a4);animation:pulseDot 2s infinite;}
+.ai-hero h2{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px;}
+.ai-hero p{font-size:13.5px;color:var(--txt-2);max-width:560px;line-height:1.6;}
+.ai-chat{margin-top:22px;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:var(--r-m);padding:16px;}
+.ai-messages{min-height:120px;max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
+.ai-msg{display:flex;gap:10px;font-size:12.5px;line-height:1.5;animation:fadeUp .4s var(--ease-out);}
+.ai-msg .who{font-weight:800;color:var(--a2);flex-shrink:0;}
+.ai-msg.user .who{color:var(--a4);}
+.ai-msg .txt{color:var(--txt-2);}
+.ai-input-row{display:flex;gap:10px;}
+.ai-input{flex:1;padding:11px 14px;border-radius:12px;background:var(--glass);
+  border:1px solid var(--border);color:#fff;font-size:13px;outline:none;transition:all .3s var(--ease);}
+.ai-input:focus{border-color:rgba(245,158,11,.6);box-shadow:0 0 0 3px rgba(245,158,11,.15);}
+.ai-input::placeholder{color:var(--txt-4);}
+.btn-primary{padding:11px 20px;border-radius:12px;background:var(--grad-gold);color:#1a1a1a;
+  font-size:13px;font-weight:800;transition:all .35s var(--ease);
+  box-shadow:0 8px 24px -8px rgba(245,158,11,.9);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px -8px rgba(245,158,11,1);}
+.btn-ghost{padding:11px 18px;border-radius:12px;background:var(--glass);border:1px solid var(--border);
+  font-size:13px;font-weight:600;color:var(--txt-2);transition:all .3s var(--ease);}
+.btn-ghost:hover{background:var(--glass-2);color:#fff;border-color:var(--border-strong);}
+.ai-tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;}
+.ai-tool{padding:18px;border-radius:var(--r-m);background:var(--glass);border:1px solid var(--border);
+  cursor:pointer;transition:all .4s var(--ease);text-align:left;}
+.ai-tool:hover{background:var(--glass-2);transform:translateY(-3px);border-color:var(--border-strong);}
+.ai-tool b{display:block;font-size:12.5px;font-weight:700;margin-bottom:4px;}
+.ai-tool span{font-size:11px;color:var(--txt-3);}
+
+/* ============ ACHIEVEMENTS ============ */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+.ach{padding:18px;border-radius:var(--r-m);
+  background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid var(--border);display:flex;gap:14px;align-items:center;
+  transition:all .4s var(--ease);position:relative;overflow:hidden;}
+.ach:hover{transform:translateY(-3px);border-color:var(--border-strong);}
+.ach.locked{opacity:.55;}
+.ach.locked .ach-icon{filter:grayscale(1);}
+.ach-icon{width:46px;height:46px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;
+  font-size:22px;background:var(--glass-2);border:1px solid var(--border);transition:all .4s var(--ease);}
+.ach:hover .ach-icon{transform:scale(1.08) rotate(-6deg);}
+.ach b{display:block;font-size:12.5px;font-weight:700;}
+.ach span{display:block;font-size:11px;color:var(--txt-3);margin-top:2px;}
+.ach.unlocked{background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(124,58,237,.08));
+  border-color:rgba(245,158,11,.4);}
+.ach.unlocked .ach-icon{background:var(--grad-gold);box-shadow:0 8px 20px -8px rgba(245,158,11,.8);}
+.ach-check{position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;
+  background:var(--a5);display:grid;place-items:center;box-shadow:0 0 12px var(--a5);}
+.ach-check svg{width:10px;height:10px;color:#fff;}
+
+/* ============ MISSIONS ============ */
+.mission{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--r-m);
+  background:var(--glass);border:1px solid var(--border);margin-bottom:12px;transition:all .4s var(--ease);}
+.mission:hover{background:var(--glass-2);border-color:var(--border-strong);}
+.mission-icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:var(--grad-primary);flex-shrink:0;font-size:18px;}
+.mission-body{flex:1;min-width:0;}
+.mission-body b{font-size:13px;font-weight:700;display:block;}
+.mission-body span{font-size:11px;color:var(--txt-3);}
+.mission-progress{height:6px;border-radius:20px;background:rgba(255,255,255,.08);
+  margin-top:8px;overflow:hidden;position:relative;}
+.mission-progress-fill{height:100%;border-radius:20px;background:var(--grad-primary);
+  transition:width 1s var(--ease-out);}
+.mission-xp{font-size:11px;font-weight:800;color:var(--a4);flex-shrink:0;}
+
+/* ============ RANKING ============ */
+.rank-row{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r-m);
+  transition:all .3s var(--ease);border:1px solid transparent;}
+.rank-row:hover{background:var(--glass);border-color:var(--border);}
+.rank-row.me{background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(124,58,237,.08));
+  border-color:rgba(245,158,11,.4);}
+.rank-pos{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  font-weight:900;font-size:14px;flex-shrink:0;background:var(--glass-2);border:1px solid var(--border);}
+.rank-pos.gold{background:var(--grad-gold);color:#1a1a1a;box-shadow:0 6px 18px -6px rgba(245,158,11,.9);}
+.rank-pos.silver{background:linear-gradient(135deg,#e5e7eb,#9ca3af);color:#1a1a1a;}
+.rank-pos.bronze{background:linear-gradient(135deg,#d97706,#92400e);color:#fff;}
+.rank-name{flex:1;font-size:13px;font-weight:600;}
+.rank-xp{font-size:12px;font-weight:800;color:var(--a4);}
+
+/* ============ CALENDAR ============ */
+.calendar{padding:22px;border-radius:var(--r-l);background:var(--glass);border:1px solid var(--border);}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.cal-head b{font-size:14px;font-weight:700;}
+.cal-nav{display:flex;gap:8px;}
+.cal-nav button{width:32px;height:32px;border-radius:9px;background:var(--glass);
+  border:1px solid var(--border);display:grid;place-items:center;transition:all .3s var(--ease);}
+.cal-nav button:hover{background:var(--glass-2);transform:translateY(-1px);}
+.cal-nav svg{width:14px;height:14px;color:var(--txt-2);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.cal-dow{font-size:10px;font-weight:700;color:var(--txt-4);text-align:center;padding:6px 0;letter-spacing:.1em;text-transform:uppercase;}
+.cal-day{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;font-size:12px;font-weight:600;
+  color:var(--txt-2);cursor:pointer;transition:all .3s var(--ease);position:relative;border:1px solid transparent;}
+.cal-day:hover{background:var(--glass-2);border-color:var(--border);}
+.cal-day.other{color:var(--txt-4);}
+.cal-day.today{background:var(--grad-gold);color:#1a1a1a;box-shadow:0 6px 18px -6px rgba(245,158,11,.9);}
+.cal-day.event::after{content:'';position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;
+  background:var(--a3);box-shadow:0 0 8px var(--a3);}
+.cal-day.today.event::after{background:#1a1a1a;}
+
+/* ============ CERTIFICATE ============ */
+.certificate{padding:40px;border-radius:var(--r-xl);position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1a1206 0%,#04050a 100%);
+  border:2px solid rgba(245,158,11,.4);
+  box-shadow:0 30px 80px -30px rgba(245,158,11,.6);}
+.certificate::before{content:'';position:absolute;inset:-2px;padding:2px;
+  background:var(--grad-gold);background-size:300% 300%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;animation:auroraShift 8s ease infinite;pointer-events:none;}
+.certificate::after{content:'';position:absolute;top:0;right:0;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(245,158,11,.3),transparent 70%);filter:blur(40px);pointer-events:none;}
+.cert-inner{position:relative;z-index:2;text-align:center;}
+.cert-seal{width:80px;height:80px;border-radius:50%;margin:0 auto 20px;
+  background:var(--grad-gold);display:grid;place-items:center;font-size:34px;
+  box-shadow:0 14px 40px -10px rgba(245,158,11,.9), inset 0 2px 0 rgba(255,255,255,.4);}
+.cert-title{font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--a4);margin-bottom:12px;}
+.cert-name{font-size:32px;font-weight:900;letter-spacing:-.03em;margin-bottom:8px;
+  background:linear-gradient(135deg,#fff,#fde68a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.cert-desc{font-size:13px;color:var(--txt-2);max-width:520px;margin:0 auto 24px;line-height:1.6;}
+.cert-meta{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-bottom:20px;}
+.cert-meta div{text-align:center;}
+.cert-meta span{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--txt-4);display:block;margin-bottom:4px;}
+.cert-meta b{font-size:14px;font-weight:800;color:#fff;}
+.cert-id{font-family:monospace;font-size:11px;color:var(--txt-3);letter-spacing:.15em;}
+
+/* ============ HISTORY ============ */
+.history-item{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r-m);
+  transition:all .3s var(--ease);border-bottom:1px solid var(--border);}
+.history-item:last-child{border-bottom:none;}
+.history-item:hover{background:var(--glass);}
+.history-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  background:var(--glass-2);border:1px solid var(--border);flex-shrink:0;font-size:16px;}
+.history-body{flex:1;min-width:0;}
+.history-body b{font-size:13px;font-weight:600;display:block;}
+.history-body span{font-size:11px;color:var(--txt-3);}
+.history-time{font-size:10.5px;color:var(--txt-4);font-weight:600;}
+
+/* ============ FAQ ============ */
+.faq-item{padding:18px;border-radius:var(--r-m);background:var(--glass);
+  border:1px solid var(--border);margin-bottom:10px;cursor:pointer;
+  transition:all .3s var(--ease);}
+.faq-item:hover{background:var(--glass-2);border-color:var(--border-strong);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;gap:12px;}
+.faq-q svg{width:16px;height:16px;color:var(--txt-3);flex-shrink:0;transition:transform .35s var(--ease);}
+.faq-item.open .faq-q svg{transform:rotate(180deg);color:var(--a4);}
+.faq-a{font-size:12.5px;color:var(--txt-2);line-height:1.6;max-height:0;overflow:hidden;
+  transition:max-height .4s var(--ease),margin .4s var(--ease);margin-top:0;}
+.faq-item.open .faq-a{max-height:300px;margin-top:12px;}
+
+/* ============ DOWNLOADS ============ */
+.dl-item{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:16px 0;border-bottom:1px solid var(--border);}
+.dl-item:last-child{border-bottom:none;}
+.dl-info{flex:1;min-width:0;}
+.dl-info b{font-size:13px;font-weight:600;display:block;margin-bottom:2px;}
+.dl-info span{font-size:11px;color:var(--txt-3);}
+.dl-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;font-size:18px;
+  background:var(--glass-2);border:1px solid var(--border);}
+
+/* ============ COMMAND PALETTE ============ */
+.cmd-overlay{position:fixed;inset:0;z-index:100;background:rgba(4,5,10,.75);
+  backdrop-filter:blur(8px);display:grid;place-items:start center;padding-top:14vh;
+  opacity:0;pointer-events:none;transition:opacity .3s;}
+.cmd-overlay.open{opacity:1;pointer-events:auto;}
+.cmd-box{width:min(560px,90vw);background:rgba(15,18,32,.96);border:1px solid var(--border-strong);
+  border-radius:var(--r-l);overflow:hidden;box-shadow:0 40px 100px -20px rgba(0,0,0,.9);
+  transform:translateY(-20px) scale(.96);transition:transform .35s var(--ease-out);}
+.cmd-overlay.open .cmd-box{transform:translateY(0) scale(1);}
+.cmd-input-wrap{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--border);}
+.cmd-input-wrap svg{width:18px;height:18px;color:var(--txt-3);}
+.cmd-input{flex:1;background:none;border:none;outline:none;font-size:15px;color:#fff;}
+.cmd-input::placeholder{color:var(--txt-4);}
+.cmd-results{max-height:360px;overflow-y:auto;padding:8px;}
+.cmd-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:11px;
+  cursor:pointer;transition:all .2s;}
+.cmd-item:hover,.cmd-item.hl{background:var(--glass-2);}
+.cmd-item .ci-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  background:var(--glass);border:1px solid var(--border);font-size:14px;flex-shrink:0;}
+.cmd-item b{font-size:13px;font-weight:600;flex:1;}
+.cmd-item span{font-size:11px;color:var(--txt-4);}
+
+/* ============ TOASTS ============ */
+.toast-wrap{position:fixed;bottom:24px;right:24px;z-index:200;
+  display:flex;flex-direction:column;gap:10px;align-items:flex-end;}
+.toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;
+  background:rgba(15,18,32,.95);border:1px solid var(--border-strong);backdrop-filter:blur(20px);
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.9);font-size:12.5px;font-weight:600;
+  animation:toastIn .45s var(--ease-spring);max-width:340px;}
+.toast .t-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  background:var(--grad-gold);flex-shrink:0;font-size:15px;}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px) scale(.9);}to{opacity:1;transform:translateX(0) scale(1);}}
+.toast.out{animation:toastOut .4s var(--ease) forwards;}
+@keyframes toastOut{to{opacity:0;transform:translateX(40px) scale(.9);}}
+
+/* ============ RESPONSIVE ============ */
+.menu-toggle{display:none;}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);z-index:40;
+    transform:translateX(-100%);transition:transform .4s var(--ease);}
+  .sidebar.open{transform:translateX(0);box-shadow:20px 0 60px rgba(0,0,0,.7);}
+  .topbar{padding:16px 20px;}
+  .content{padding:20px 20px 40px;}
+  .search-trigger{min-width:0;}
+  .search-trigger span{display:none;}
+  .menu-toggle{display:grid;}
+  .certificate{padding:28px 20px;}
+  .cert-name{font-size:22px;}
+}
+@media (max-width:600px){
+  .vip-name{font-size:18px;}
+  .stats-mini{grid-template-columns:1fr;}
+  .quick-grid{grid-template-columns:1fr 1fr;}
+  .greet h1{font-size:16px;}
+  .ideas-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- AURORA BG -->
+<div class="aurora-bg">
+  <div class="aurora-blob b1"></div>
+  <div class="aurora-blob b2"></div>
+  <div class="aurora-blob b3"></div>
+  <div class="aurora-blob b4"></div>
+</div>
+<div class="grid-overlay"></div>
+<div class="noise"></div>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-card">
+    <div class="login-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 7l4 3 6-7 6 7 4-3-2 12H4L2 7z"/>
+      </svg>
+    </div>
+    <div class="login-title">Ideias de Negócios <span class="grad">Milionários</span></div>
+    <div class="login-sub">Área VIP exclusiva para membros Premium.<br>Introduz a chave de acesso para continuar.</div>
+    <label class="login-label">Chave de acesso</label>
+    <div class="login-input-wrap" id="loginWrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <input type="password" id="loginInput" class="login-input" placeholder="• • • • • • • •" inputmode="numeric" autocomplete="off" maxlength="20" />
+    </div>
+    <div class="login-error" id="loginError">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      Chave de acesso inválida. Tenta novamente.
+    </div>
+    <button class="login-btn" id="loginBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+        <polyline points="10 17 15 12 10 7"/>
+        <line x1="15" y1="12" x2="3" y2="12"/>
+      </svg>
+      Entrar na Área VIP
+    </button>
+    <div class="login-foot">Acesso restrito · <b>Ideias de Negócios Milionários</b></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 7l4 3 6-7 6 7 4-3-2 12H4L2 7z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <b>Negócios Milionários</b>
+        <span>Área VIP</span>
+      </div>
+    </div>
+
+    <nav id="nav">
+      <div class="nav-label">Principal</div>
+      <div class="nav-item active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" data-page="ideias">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+        Biblioteca de Ideias
+        <span class="nav-badge">60+</span>
+      </div>
+      <div class="nav-item" data-page="ia">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v1H6a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1v2a4 4 0 0 0 8 0v-2h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"/></svg>
+        IA de Negócios
+        <span class="nav-badge">NEW</span>
+      </div>
+      <div class="nav-item" data-page="calculadora">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+        Calculadora de Lucro
+      </div>
+
+      <div class="nav-label">Recursos</div>
+      <div class="nav-item" data-page="planos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Planos & Contratos
+      </div>
+      <div class="nav-item" data-page="downloads">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Downloads
+      </div>
+      <div class="nav-item" data-page="favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Favoritos
+      </div>
+      <div class="nav-item" data-page="historico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Histórico
+      </div>
+
+      <div class="nav-label">Progresso</div>
+      <div class="nav-item" data-page="missoes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Missões Semanais
+      </div>
+      <div class="nav-item" data-page="conquistas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        Conquistas
+      </div>
+      <div class="nav-item" data-page="ranking">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        Ranking
+      </div>
+      <div class="nav-item" data-page="calendario">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Calendário de Desafios
+      </div>
+
+      <div class="nav-label">Conta</div>
+      <div class="nav-item" data-page="perfil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+        Perfil Premium
+      </div>
+      <div class="nav-item" data-page="certificado">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        Certificado VIP
+      </div>
+      <div class="nav-item" data-page="faq">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        FAQ & Suporte
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-chip" onclick="go('perfil')">
+        <div class="avatar">VIP</div>
+        <div class="info">
+          <b>Membro Premium</b>
+          <span>Nível Ouro · #0042</span>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Sair da Área VIP
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="greet">
+        <h1>Bem-vindo, <span class="grad">Membro Premium</span> ✦</h1>
+        <p id="greetSub">O teu próximo negócio milionário começa aqui.</p>
+      </div>
+      <button class="search-trigger" id="searchTrigger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Pesquisar ideias, recursos…</span>
+        <kbd>⌘ K</kbd>
+      </button>
+      <button class="icon-btn" id="notifBtn" aria-label="Notificações">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="dot"></span>
+      </button>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="hero-grid">
+          <div class="vip-card" id="vipCard">
+            <div class="vip-card-shine"></div>
+            <div class="vip-card-inner">
+              <div class="vip-card-top">
+                <div class="vip-chip"><span class="dot"></span> Membro Ativo</div>
+                <div class="vip-logo">NEGÓCIOS MILIONÁRIOS</div>
+              </div>
+              <div class="vip-name">Membro Premium</div>
+              <div class="vip-meta">Acesso vitalício · desde 2025</div>
+              <div class="vip-number">
+                <span>ID&nbsp;&nbsp;VIP&nbsp;&nbsp;•&nbsp;&nbsp;0042&nbsp;&nbsp;•&nbsp;&nbsp;2025</span>
+                <span class="vip-tier">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 7l4 3 6-7 6 7 4-3-2 12H4L2 7z"/></svg>
+                  OURO
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-mini">
+            <div class="stat-mini"><div class="lbl">Ideias Exploradas</div><div class="val" id="stIdeas">0</div><div class="delta">▲ em crescimento</div></div>
+            <div class="stat-mini"><div class="lbl">Favoritos</div><div class="val" id="stFavs">0</div><div class="delta">▲ guardados</div></div>
+            <div class="stat-mini"><div class="lbl">Conquistas</div><div class="val" id="stAch">4<small>/12</small></div><div class="delta">▲ progresso</div></div>
+            <div class="stat-mini"><div class="lbl">Missões</div><div class="val" id="stMis">2<small>/5</small></div><div class="delta">▲ esta semana</div></div>
+          </div>
+        </div>
+
+        <div class="card level-card">
+          <div class="level-head">
+            <div class="level-info">
+              <div class="level-badge">7</div>
+              <div>
+                <h3>Nível 7 · Empreendedor</h3>
+                <p>Faltam 320 XP para o próximo nível</p>
+              </div>
+            </div>
+            <div class="level-xp"><b>1.680</b><span>de 2.000 XP</span></div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="levelFill" data-width="84"></div></div>
+          <div class="level-milestones"><span>Nv 7</span><span>Nv 8</span><span>Nv 9 · Empresário</span></div>
+        </div>
+
+        <div class="section-head"><div><h2>Ações rápidas</h2><p>Atalhos para começar já</p></div></div>
+        <div class="quick-grid">
+          <button class="quick-action" onclick="go('ideias')">
+            <div class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></div>
+            <b>Biblioteca de Ideias</b><span>60+ negócios</span>
+          </button>
+          <button class="quick-action" onclick="go('ia')">
+            <div class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v1H6a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1v2a4 4 0 0 0 8 0v-2h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"/></svg></div>
+            <b>IA de Negócios</b><span>Gera ideias contigo</span>
+          </button>
+          <button class="quick-action" onclick="go('calculadora')">
+            <div class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/></svg></div>
+            <b>Calculadora</b><span>Simula lucros</span>
+          </button>
+          <button class="quick-action" onclick="go('planos')">
+            <div class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <b>Planos Prontos</b><span>Contratos e modelos</span>
+          </button>
+        </div>
+
+        <div class="section-head"><div><h2>Progresso semanal</h2><p>Atividade dos últimos 7 dias</p></div></div>
+        <div class="card">
+          <div style="position:relative;height:220px;padding-top:12px;">
+            <svg viewBox="0 0 600 200" preserveAspectRatio="none" style="width:100%;height:100%;">
+              <defs>
+                <linearGradient id="chartGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#f59e0b"/>
+                  <stop offset="50%" stop-color="#ec4899"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+                <linearGradient id="chartArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity=".35"/>
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#chartArea)" d="M0,140 C60,110 100,160 150,120 C200,80 240,110 290,90 C340,70 380,130 430,100 C480,70 530,90 600,60 L600,200 L0,200 Z"/>
+              <path fill="none" stroke="url(#chartGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                style="filter:drop-shadow(0 0 8px rgba(245,158,11,.8));stroke-dasharray:2000;stroke-dashoffset:2000;animation:drawLine 2s cubic-bezier(.16,1,.3,1) forwards;"
+                d="M0,140 C60,110 100,160 150,120 C200,80 240,110 290,90 C340,70 380,130 430,100 C480,70 530,90 600,60"/>
+            </svg>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:var(--txt-3);font-weight:600;">
+            <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BIBLIOTECA DE IDEIAS -->
+      <section class="page" id="page-ideias">
+        <div class="section-head"><div><h2>Biblioteca de Ideias</h2><p>60+ negócios reais organizados por categoria</p></div></div>
+        <div class="filters" id="filters"></div>
+        <div class="ideas-grid" id="ideasGrid"></div>
+      </section>
+
+      <!-- IA DE NEGÓCIOS -->
+      <section class="page" id="page-ia">
+        <div class="ai-hero">
+          <div class="ai-hero-inner">
+            <div class="ai-badge"><span class="dot"></span> IA Milionária · Online</div>
+            <h2>A tua IA de negócios</h2>
+            <p>Descreve o que tens (dinheiro, tempo, skills) e a IA sugere negócios adaptados ao teu perfil. Pede também planos, nomes, estratégias e cálculos.</p>
+            <div class="ai-chat">
+              <div class="ai-messages" id="aiMessages">
+                <div class="ai-msg"><span class="who">IA</span><span class="txt">Olá! Diz-me o que tens em mãos (ex: "Tenho 100.000 Kz e 3h por dia") e eu gero negócios para o teu perfil. 💡</span></div>
+              </div>
+              <div class="ai-input-row">
+                <input class="ai-input" id="aiInput" placeholder="Ex: Tenho 50.000 Kz e tempo aos fins de semana…" />
+                <button class="btn-primary" id="aiSend">Enviar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-head"><div><h2>Geradores rápidos</h2><p>Um clique, uma ideia nova</p></div></div>
+        <div class="ai-tools-grid">
+          <button class="ai-tool" onclick="aiQuick('Dá-me 5 ideias de negócios para começar com pouco dinheiro em Angola')"><b>Pouco dinheiro + Angola</b><span>5 ideias</span></button>
+          <button class="ai-tool" onclick="aiQuick('Quero um negócio digital que possa começar hoje sem investimento')"><b>Digital sem investimento</b><span>Começar hoje</span></button>
+          <button class="ai-tool" onclick="aiQuick('Que negócios posso criar com Inteligência Artificial?')"><b>Negócios com IA</b><span>Alto potencial</span></button>
+          <button class="ai-tool" onclick="aiQuick('Sou estudante. Que negócio posso fazer a tempo parcial?')"><b>Para estudantes</b><span>Part-time</span></button>
+          <button class="ai-tool" onclick="aiQuick('Dá-me uma ideia de negócio agrícola lucrativo em pequena escala')"><b>Agrícola lucrativo</b><span>Pequena escala</span></button>
+          <button class="ai-tool" onclick="aiQuick('Cria-me um plano de negócios simples de 1 página para uma ideia à escolha')"><b>Plano em 1 página</b><span>Pronto a usar</span></button>
+        </div>
+      </section>
+
+      <!-- CALCULADORA -->
+      <section class="page" id="page-calculadora">
+        <div class="section-head"><div><h2>Calculadora de Lucro</h2><p>Simula o potencial do teu negócio em segundos</p></div></div>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="calc-field">
+              <label>Custo inicial (Kz)</label>
+              <input type="number" id="calcCost" value="50000" min="0" />
+            </div>
+            <div class="calc-field">
+              <label>Preço de venda unitário (Kz)</label>
+              <input type="number" id="calcPrice" value="5000" min="0" />
+            </div>
+            <div class="calc-field">
+              <label>Custo unitário (Kz)</label>
+              <input type="number" id="calcUnitCost" value="1500" min="0" />
+            </div>
+            <div class="calc-field">
+              <label>Unidades vendidas por mês</label>
+              <input type="number" id="calcUnits" value="100" min="0" />
+            </div>
+            <div class="calc-field">
+              <label>Custos fixos mensais (Kz)</label>
+              <input type="number" id="calcFixed" value="20000" min="0" />
+            </div>
+          </div>
+          <div class="calc-result" id="calcResult">
+            <h3>Lucro Estimado Mensal</h3>
+            <div class="big" id="calcMonthly">0 Kz</div>
+            <div class="sub">Projeção anual: <b id="calcYearly">0 Kz</b></div>
+            <div class="calc-breakdown">
+              <div class="calc-breakdown-row"><span>Receita mensal</span><b id="calcRevenue">0 Kz</b></div>
+              <div class="calc-breakdown-row"><span>Custo variável total</span><b id="calcVarCost">0 Kz</b></div>
+              <div class="calc-breakdown-row"><span>Margem por unidade</span><b id="calcMargin">0 Kz</b></div>
+              <div class="calc-breakdown-row"><span>Ponto de equilíbrio</span><b id="calcBreak">—</b></div>
+              <div class="calc-breakdown-row"><span>Retorno do investimento inicial</span><b id="calcROI">—</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLANOS & CONTRATOS -->
+      <section class="page" id="page-planos">
+        <div class="section-head"><div><h2>Planos, Contratos & Modelos</h2><p>Documentos prontos a personalizar</p></div></div>
+        <div class="ideas-grid" id="plansGrid"></div>
+      </section>
+
+      <!-- DOWNLOADS -->
+      <section class="page" id="page-downloads">
+        <div class="section-head"><div><h2>Downloads</h2><p>Recursos exclusivos para membros</p></div></div>
+        <div class="card" id="downloadsList"></div>
+      </section>
+
+      <!-- FAVORITOS -->
+      <section class="page" id="page-favoritos">
+        <div class="section-head"><div><h2>Favoritos</h2><p>As tuas ideias guardadas</p></div></div>
+        <div class="ideas-grid" id="favsGrid"></div>
+      </section>
+
+      <!-- HISTÓRICO -->
+      <section class="page" id="page-historico">
+        <div class="section-head"><div><h2>Histórico</h2><p>Últimas ações na plataforma</p></div></div>
+        <div class="card" id="historyList"></div>
+      </section>
+
+      <!-- MISSÕES -->
+      <section class="page" id="page-missoes">
+        <div class="section-head"><div><h2>Missões Semanais</h2><p>Completa e ganha XP</p></div></div>
+        <div id="missionsList"></div>
+      </section>
+
+      <!-- CONQUISTAS -->
+      <section class="page" id="page-conquistas">
+        <div class="section-head"><div><h2>Conquistas & Medalhas</h2><p>Desbloqueia marcos do teu percurso</p></div></div>
+        <div class="ach-grid" id="achGrid"></div>
+      </section>
+
+      <!-- RANKING -->
+      <section class="page" id="page-ranking">
+        <div class="section-head"><div><h2>Ranking</h2><p>Top membros Premium esta semana</p></div></div>
+        <div class="card" id="rankingList"></div>
+      </section>
+
+      <!-- CALENDÁRIO -->
+      <section class="page" id="page-calendario">
+        <div class="section-head"><div><h2>Calendário de Desafios</h2><p>Missões diárias e eventos</p></div></div>
+        <div class="calendar">
+          <div class="cal-head">
+            <b id="calMonth">—</b>
+            <div class="cal-nav">
+              <button id="calPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <button id="calNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </section>
+
+      <!-- PERFIL -->
+      <section class="page" id="page-perfil">
+        <div class="section-head"><div><h2>Perfil Premium</h2><p>As tuas credenciais de membro</p></div></div>
+        <div class="card" style="margin-bottom:20px;">
+          <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+            <div class="avatar" style="width:72px;height:72px;font-size:24px;border-radius:20px;">VIP</div>
+            <div style="flex:1;min-width:200px;">
+              <div style="font-size:20px;font-weight:800;letter-spacing:-.02em;">Membro Premium</div>
+              <div style="font-size:12.5px;color:var(--txt-3);margin-top:4px;">Acesso vitalício · Nível Ouro</div>
+              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                <span class="idea-tag gold" style="margin:0;">MEMBRO VIP</span>
+                <span class="idea-tag" style="margin:0;">ID #0042</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:14px;font-weight:700;margin-bottom:14px;">Dados da conta</h3>
+          <div class="dl-item"><div class="dl-info"><b>ID de Membro</b><span>VIP-2025-0042</span></div></div>
+          <div class="dl-item"><div class="dl-info"><b>Plano</b><span>Premium Vitalício</span></div></div>
+          <div class="dl-item"><div class="dl-info"><b>Membro desde</b><span id="memberSince">—</span></div></div>
+          <div class="dl-item"><div class="dl-info"><b>Último acesso</b><span id="lastAccess">—</span></div></div>
+        </div>
+      </section>
+
+      <!-- CERTIFICADO -->
+      <section class="page" id="page-certificado">
+        <div class="section-head"><div><h2>Certificado VIP</h2><p>Prova oficial da tua membresia</p></div></div>
+        <div class="certificate">
+          <div class="cert-inner">
+            <div class="cert-seal">🏆</div>
+            <div class="cert-title">Certificado de Membro Premium</div>
+            <div class="cert-name">Membro Premium</div>
+            <div class="cert-desc">Certificamos que este membro faz parte da comunidade exclusiva <b>Ideias de Negócios Milionários</b> com acesso vitalício a todas as ferramentas, recursos e atualizações.</div>
+            <div class="cert-meta">
+              <div><span>ID</span><b>VIP-0042</b></div>
+              <div><span>Nível</span><b>Ouro</b></div>
+              <div><span>Emitido</span><b id="certDate">—</b></div>
+            </div>
+            <div class="cert-id">Verificação: NM-2025-0042-OURO-EXPERT</div>
+            <button class="btn-primary" style="margin-top:20px;" onclick="toast('📜','Certificado pronto a imprimir')">Imprimir Certificado</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ & SUPORTE -->
+      <section class="page" id="page-faq">
+        <div class="section-head"><div><h2>FAQ & Suporte VIP</h2><p>Perguntas frequentes e contacto direto</p></div></div>
+        <div id="faqList"></div>
+        <div class="card" style="margin-top:20px;">
+          <h3 style="font-size:14px;font-weight:700;margin-bottom:8px;">Suporte VIP prioritário</h3>
+          <p style="font-size:12.5px;color:var(--txt-2);line-height:1.6;margin-bottom:14px;">Como membro Premium tens suporte prioritário com resposta em menos de 24h.</p>
+          <button class="btn-primary" onclick="toast('💬','Pedido de suporte aberto. Resposta em &lt; 24h')">Contactar Suporte</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div class="cmd-overlay" id="cmdOverlay">
+  <div class="cmd-box">
+    <div class="cmd-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="cmd-input" id="cmdInput" placeholder="Pesquisar páginas, ideias, recursos…" />
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ============================================================
+   AUTH
+   ============================================================ */
+const PASSWORD='12062012';
+const SESSION_KEY='inbm_vip_session';
+const loginEl=document.getElementById('login');
+const app=document.getElementById('app');
+const loginInput=document.getElementById('loginInput');
+const loginWrap=document.getElementById('loginWrap');
+const loginError=document.getElementById('loginError');
+
+function showApp(){
+  loginEl.classList.add('hidden');
+  app.classList.add('visible');
+  document.getElementById('lastAccess').textContent=new Date().toLocaleString('pt-PT');
+  document.getElementById('memberSince').textContent=new Date().toLocaleDateString('pt-PT');
+  document.getElementById('certDate').textContent=new Date().toLocaleDateString('pt-PT');
+  setTimeout(()=>{
+    const f=document.getElementById('levelFill');
+    if(f) f.style.width=f.dataset.width+'%';
+  },400);
+  greetUser();
+  updateStats();
+}
+function showLogin(){
+  loginEl.classList.remove('hidden');
+  app.classList.remove('visible');
+  loginInput.value='';
+  loginError.classList.remove('show');
+  loginWrap.classList.remove('error');
+  setTimeout(()=>loginInput.focus(),300);
+}
+function tryLogin(){
+  if(loginInput.value.trim()===PASSWORD){
+    try{localStorage.setItem(SESSION_KEY,'1');}catch(e){}
+    showApp();
+    toast('🛡️','Sessão VIP iniciada com sucesso');
+    addHistory('🔓','Sessão VIP iniciada');
+  } else {
+    loginWrap.classList.add('error');
+    loginError.classList.add('show');
+    loginInput.value='';
+    loginInput.focus();
+    setTimeout(()=>loginWrap.classList.remove('error'),600);
+  }
+}
+document.getElementById('loginBtn').addEventListener('click',tryLogin);
+loginInput.addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin();});
+loginInput.addEventListener('input',()=>{
+  loginError.classList.remove('show');
+  loginWrap.classList.remove('error');
+});
+document.getElementById('logoutBtn').addEventListener('click',()=>{
+  try{localStorage.removeItem(SESSION_KEY);}catch(e){}
+  showLogin();
+  toast('👋','Sessão terminada com segurança');
+});
+
+(function initAuth(){
+  let has=false;
+  try{has=localStorage.getItem(SESSION_KEY)==='1';}catch(e){}
+  if(has) showApp(); else showLogin();
+})();
+
+function greetUser(){
+  const h=new Date().getHours();
+  let msg='O teu próximo negócio milionário começa aqui.';
+  if(h<6) msg='Boa madrugada. As melhores ideias surgem em silêncio.';
+  else if(h<12) msg='Bom dia. Hoje é dia de construir.';
+  else if(h<18) msg='Boa tarde. Continua a executar.';
+  else msg='Boa noite. Prepara o plano de amanhã.';
+  document.getElementById('greetSub').textContent=msg;
+}
+
+/* ============================================================
+   NAVEGAÇÃO
+   ============================================================ */
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const t=document.getElementById('page-'+page);
+  if(t) t.classList.add('active');
+  const n=document.querySelector(`.nav-item[data-page="${page}"]`);
+  if(n) n.classList.add('active');
+  document.getElementById('content').scrollTop=0;
+  document.getElementById('sidebar').classList.remove('open');
+  if(page==='calendario') renderCalendar();
+}
+document.querySelectorAll('.nav-item').forEach(item=>{
+  item.addEventListener('click',()=>go(item.dataset.page));
+});
+document.getElementById('menuToggle').addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.toggle('open');
+});
+
+/* ============================================================
+   VIP CARD TILT
+   ============================================================ */
+const vipCard=document.getElementById('vipCard');
+if(vipCard){
+  vipCard.addEventListener('mousemove',e=>{
+    const r=vipCard.getBoundingClientRect();
+    const x=e.clientX-r.left,y=e.clientY-r.top;
+    const rx=((y-r.height/2)/r.height)*-8;
+    const ry=((x-r.width/2)/r.width)*8;
+    vipCard.style.transform=`perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    vipCard.style.setProperty('--mx',(x/r.width*100)+'%');
+    vipCard.style.setProperty('--my',(y/r.height*100)+'%');
+  });
+  vipCard.addEventListener('mouseleave',()=>{
+    vipCard.style.transform='perspective(1000px) rotateX(0) rotateY(0)';
+  });
+}
+
+/* ============================================================
+   DADOS
+   ============================================================ */
+const CATEGORIES=[
+  {id:'all',label:'Todas'},
+  {id:'pouco',label:'Pouco Dinheiro'},
+  {id:'angola',label:'Angola 🇦🇴'},
+  {id:'digital',label:'Digital'},
+  {id:'ia',label:'Com IA'},
+  {id:'online',label:'Online'},
+  {id:'offline',label:'Offline'},
+  {id:'agricola',label:'Agrícola'},
+  {id:'estudante',label:'Estudante'},
+  {id:'alto',label:'Alto Lucro'}
+];
+const IDEAS=[
+  {emoji:'🧃',title:'Venda de sumos naturais',desc:'Produz sumos de fruta fresca e vende a cafés, escolas e escritórios.',tags:[['pouco','Pouco dinheiro'],['angola','Angola'],['offline','Offline']],pot:'Médio'},
+  {emoji:'📱',title:'Reparação de telemóveis',desc:'Conserto de ecrãs e baterias. Procura alta em qualquer cidade.',tags:[['pouco','Pouco dinheiro'],['angola','Angola'],['offline','Offline']],pot:'Alto'},
+  {emoji:'🎨',title:'Design gráfico freelance',desc:'Logotipos, posts, cartões para pequenos negócios.',tags:[['digital','Digital'],['online','Online'],['estudante','Estudante']],pot:'Alto'},
+  {emoji:'🤖',title:'Serviços com ChatGPT para PMEs',desc:'Automatiza atendimento, conteúdo e respostas com IA.',tags:[['ia','Com IA'],['digital','Digital'],['online','Online']],pot:'Muito Alto'},
+  {emoji:'📹',title:'Edição de vídeos para Instagram',desc:'Vende pacotes de edição para criadores e lojas.',tags:[['digital','Digital'],['online','Online'],['estudante','Estudante']],pot:'Alto'},
+  {emoji:'🍰',title:'Bolos e doces por encomenda',desc:'Especializa-te em bolos de aniversário e doces finos.',tags:[['pouco','Pouco dinheiro'],['angola','Angola'],['offline','Offline']],pot:'Médio'},
+  {emoji:'🚚',title:'Entregas locais expressas',desc:'Serviço de estafeta para lojas online e restaurantes.',tags:[['angola','Angola'],['offline','Offline'],['pouco','Pouco dinheiro']],pot:'Médio'},
+  {emoji:'🌱',title:'Cultivo de hortícolas em quintal',desc:'Alface, couve, tomate para venda local e restaurantes.',tags:[['agricola','Agrícola'],['angola','Angola'],['pouco','Pouco dinheiro']],pot:'Médio'},
+  {emoji:'🐔',title:'Criação de galinhas poedeiras',desc:'Venda de ovos frescos e carne de frango.',tags:[['agricola','Agrícola'],['angola','Angola'],['offline','Offline']],pot:'Alto'},
+  {emoji:'📚',title:'Venda de eBooks digitais',desc:'Guia prático sobre um tema que dominas, vendido a 100%.',tags:[['digital','Digital'],['online','Online'],['estudante','Estudante']],pot:'Alto'},
+  {emoji:'🖥️',title:'Loja de dropshipping',desc:'Vende produtos de fornecedores sem stock próprio.',tags:[['digital','Digital'],['online','Online']],pot:'Alto'},
+  {emoji:'💼',title:'Consultoria para pequenos negócios',desc:'Ajuda lojas locais a vender mais com estratégia digital.',tags:[['digital','Digital'],['online','Online'],['alto','Alto lucro']],pot:'Muito Alto'},
+  {emoji:'📞',title:'Call center para lojas locais',desc:'Atendimento e marcação de consultas por telefone.',tags:[['angola','Angola'],['offline','Offline']],pot:'Médio'},
+  {emoji:'🎓',title:'Explicações escolares online',desc:'Aulas por Zoom de matemática, inglês ou português.',tags:[['estudante','Estudante'],['digital','Digital'],['online','Online']],pot:'Médio'},
+  {emoji:'🍔',title:'Food truck de comida rápida',desc:'Hambúrgueres e cachorros em zonas de escritório.',tags:[['offline','Offline'],['angola','Angola'],['alto','Alto lucro']],pot:'Alto'},
+  {emoji:'💅',title:'Salão de beleza móvel',desc:'Serviços de manicure e cabelo ao domicílio.',tags:[['pouco','Pouco dinheiro'],['angola','Angola'],['offline','Offline']],pot:'Médio'},
+  {emoji:'🧠',title:'Curso online sobre tema próprio',desc:'Gravas um curso e vendes repetidamente.',tags:[['digital','Digital'],['online','Online'],['alto','Alto lucro']],pot:'Muito Alto'},
+  {emoji:'🎥',title:'Canal de YouTube monetizado',desc:'Conteúdo de nicho com publicidade e afiliados.',tags:[['digital','Digital'],['online','Online']],pot:'Alto'},
+  {emoji:'📸',title:'Fotografia de eventos',desc:'Casamentos, aniversários, batizados e eventos corporativos.',tags:[['offline','Offline'],['angola','Angola'],['pouco','Pouco dinheiro']],pot:'Alto'},
+  {emoji:'🛒',title:'Loja online de produtos artesanais',desc:'Vende arte e artesanato angolano para o mundo.',tags:[['angola','Angola'],['digital','Digital'],['online','Online']],pot:'Alto'},
+  {emoji:'🖨️',title:'Serviços de impressão digital',desc:'Personalização de t-shirts, canecas e brindes.',tags:[['pouco','Pouco dinheiro'],['angola','Angola'],['offline','Offline']],pot:'Médio'},
+  {emoji:'🧑‍🏫',title:'Mentoria para estudantes',desc:'Ajudar alunos do secundário a entrar na universidade.',tags:[['estudante','Estudante'],['online','Online'],['pouco','Pouco dinheiro']],pot:'Médio'},
+  {emoji:'🎮',title:'Canal de gaming com afiliados',desc:'Streaming e vídeos monetizados em plataformas.',tags:[['digital','Digital'],['online','Online'],['estudante','Estudante']],pot:'Médio'},
+  {emoji:'🎧',title:'Produção de podcasts patrocinados',desc:'Conteúdo de nicho com publicidade de marcas.',tags:[['digital','Digital'],['online','Online']],pot:'Alto'},
+  {emoji:'🍞',title:'Padaria artesanal',desc:'Pão caseiro, bolos e salgados para venda direta.',tags:[['pouco','Pouco dinheiro'],['angola','Angola'],['offline','Offline']],pot:'Médio'},
+  {emoji:'🐟',title:'Piscicultura de pequena escala',desc:'Criação de tilápia em tanques para venda local.',tags:[['agricola','Agrícola'],['angola','Angola'],['offline','Offline']],pot:'Alto'},
+  {emoji:'🌽',title:'Cultivo e venda de milho',desc:'Produção agrícola para consumo e ração.',tags:[['agricola','Agrícola'],['angola','Angola'],['offline','Offline']],pot:'Alto'},
+  {emoji:'🧴',title:'Venda de cosméticos naturais',desc:'Sabonetes, óleos e cremes feitos em casa.',tags:[['pouco','Pouco dinheiro'],['angola','Angola'],['offline','Offline']],pot:'Médio'},
+  {emoji:'🚗',title:'Lavagem de carros ao domicílio',desc:'Serviço móvel de lavagem automóvel.',tags:[['pouco','Pouco dinheiro'],['angola','Angola'],['offline','Offline']],pot:'Médio'},
+  {emoji:'💻',title:'Loja online de cursos digitais',desc:'Marketplace de cursos criados por ti.',tags:[['digital','Digital'],['online','Online'],['alto','Alto lucro']],pot:'Muito Alto'},
+  {emoji:'🎯',title:'Agência de tráfego pago',desc:'Gere campanhas de anúncios para negócios locais.',tags:[['digital','Digital'],['online','Online'],['alto','Alto lucro']],pot:'Muito Alto'},
+  {emoji:'📊',title:'Serviços de automação com IA',desc:'Chatbots e fluxos automáticos para empresas.',tags:[['ia','Com IA'],['digital','Digital'],['alto','Alto lucro']],pot:'Muito Alto'},
+  {emoji:'🗣️',title:'Tradução e revisão online',desc:'Tradução português-inglês para clientes estrangeiros.',tags:[['digital','Digital'],['online','Online'],['estudante','Estudante']],pot:'Médio'},
+  {emoji:'🧺',title:'Lavandaria de bairro',desc:'Serviço de lavagem e engomadoria.',tags:[['offline','Offline'],['angola','Angola']],pot:'Médio'},
+  {emoji:'💊',title:'Venda de suplementos naturais',desc:'Produtos naturais com público fiel.',tags:[['offline','Offline'],['angola','Angola'],['alto','Alto lucro']],pot:'Alto'},
+  {emoji:'🪑',title:'Marcenaria de móveis planeados',desc:'Móveis personalizados para escritórios e casas.',tags:[['offline','Offline'],['angola','Angola'],['alto','Alto lucro']],pot:'Muito Alto'},
+  {emoji:'🎂',title:'Confeitaria fina para eventos',desc:'Bolos decorados e mesas doces.',tags:[['offline','Offline'],['angola','Angola'],['alto','Alto lucro']],pot:'Alto'},
+  {emoji:'📱',title:'Loja de acessórios para telemóvel',desc:'Capas, películas, carregadores.',tags:[['pouco','Pouco dinheiro'],['angola','Angola'],['offline','Offline']],pot:'Médio'},
+  {emoji:'🧑‍💻',title:'Desenvolvimento de websites',desc:'Sites e landing pages para pequenos negócios.',tags:[['digital','Digital'],['online','Online'],['alto','Alto lucro']],pot:'Muito Alto'},
+  {emoji:'📣',title:'Gestão de redes sociais',desc:'Pacotes mensais para lojas e restaurantes.',tags:[['digital','Digital'],['online','Online'],['alto','Alto lucro']],pot:'Muito Alto'},
+  {emoji:'🎨',title:'Ilustrações para marcas',desc:'Personagens, mascotes e identidade visual.',tags:[['digital','Digital'],['online','Online'],['estudante','Estudante']],pot:'Alto'},
+  {emoji:'🎬',title:'Produção de vídeos publicitários',desc:'Anúncios curtos para lojas e serviços.',tags:[['digital','Digital'],['offline','Offline'],['alto','Alto lucro']],pot:'Muito Alto'},
+  {emoji:'🌐',title:'Agência de marketing digital',desc:'Tráfego, conteúdo e automação para clientes.',tags:[['digital','Digital'],['online','Online'],['alto','Alto lucro']],pot:'Muito Alto'},
+  {emoji:'🤖',title:'Serviços de IA para conteúdo',desc:'Gera textos, imagens e vídeos para clientes.',tags:[['ia','Com IA'],['digital','Digital'],['online','Online']],pot:'Muito Alto'},
+  {emoji:'💡',title:'Consultoria em IA para empresas',desc:'Implementa ferramentas de IA em processos.',tags:[['ia','Com IA'],['digital','Digital'],['alto','Alto lucro']],pot:'Muito Alto'},
+  {emoji:'🎓',title:'Formação em IA para iniciantes',desc:'Curso online sobre ferramentas de IA.',tags:[['ia','Com IA'],['digital','Digital'],['online','Online']],pot:'Alto'},
+  {emoji:'🧪',title:'Criação de conteúdo com IA',desc:'Vende packs de prompts e automações.',tags:[['ia','Com IA'],['digital','Digital'],['online','Online']],pot:'Alto'},
+  {emoji:'📦',title:'Importação de produtos virais',desc:'Traz produtos da China e vende localmente.',tags:[['angola','Angola'],['offline','Offline'],['alto','Alto lucro']],pot:'Alto'},
+  {emoji:'🚀',title:'SaaS simples para nicho',desc:'Ferramenta digital para resolver um problema específico.',tags:[['digital','Digital'],['online','Online'],['alto','Alto lucro']],pot:'Muito Alto'},
+  {emoji:'🛍️',title:'Loja de roupa vintage online',desc:'Curadoria de roupa selecionada.',tags:[['digital','Digital'],['online','Online']],pot:'Médio'},
+  {emoji:'🎁',title:'Cestas de presentes personalizadas',desc:'Kits para empresas e eventos.',tags:[['offline','Offline'],['angola','Angola']],pot:'Médio'},
+  {emoji:'🧼',title:'Produção de sabão artesanal',desc:'Sabonetes naturais para venda local.',tags:[['pouco','Pouco dinheiro'],['angola','Angola'],['offline','Offline']],pot:'Médio'},
+  {emoji:'🍯',title:'Venda de mel e produtos naturais',desc:'Mel puro de produtores locais.',tags:[['agricola','Agrícola'],['angola','Angola'],['offline','Offline']],pot:'Médio'},
+  {emoji:'🥬',title:'Horta hidropónica urbana',desc:'Cultivo sem solo para restaurantes.',tags:[['agricola','Agrícola'],['angola','Angola'],['alto','Alto lucro']],pot:'Alto'},
+  {emoji:'🌻',title:'Produção de girassol para óleo',desc:'Óleo artesanal para venda local.',tags:[['agricola','Agrícola'],['angola','Angola']],pot:'Alto'},
+  {emoji:'🐄',title:'Produção de leite em pequena escala',desc:'Leite fresco para venda direta.',tags:[['agricola','Agrícola'],['angola','Angola']],pot:'Alto'},
+  {emoji:'🧑‍🌾',title:'Serviços de consultoria agrícola',desc:'Ajuda agricultores a aumentar produtividade.',tags:[['agricola','Agrícola'],['angola','Angola']],pot:'Alto'},
+  {emoji:'📝',title:'Apontamentos e resumos escolares',desc:'Venda digital de materiais de estudo.',tags:[['estudante','Estudante'],['digital','Digital'],['online','Online'],['pouco','Pouco dinheiro']],pot:'Médio'},
+  {emoji:'🏫',title:'Explicações presenciais',desc:'Aulas em casa para alunos do secundário.',tags:[['estudante','Estudante'],['angola','Angola'],['offline','Offline'],['pouco','Pouco dinheiro']],pot:'Médio'},
+  {emoji:'🎨',title:'Venda de arte digital',desc:'Ilustrações para marcas e pessoas.',tags:[['estudante','Estudante'],['digital','Digital'],['online','Online']],pot:'Médio'}
+];
+
+/* ============================================================
+   RENDER IDEIAS
+   ============================================================ */
+let activeFilter='all';
+let favs=[];
+let history=[];
+let exploredCount=0;
+
+function loadState(){
+  try{
+    favs=JSON.parse(localStorage.getItem('inbm_favs')||'[]');
+    history=JSON.parse(localStorage.getItem('inbm_hist')||'[]');
+    exploredCount=parseInt(localStorage.getItem('inbm_explored')||'0',10);
+  }catch(e){favs=[];history=[];exploredCount=0;}
+}
+function saveState(){
+  try{
+    localStorage.setItem('inbm_favs',JSON.stringify(favs));
+    localStorage.setItem('inbm_hist',JSON.stringify(history.slice(0,20)));
+    localStorage.setItem('inbm_explored',String(exploredCount));
+  }catch(e){}
+}
+loadState();
+
+function renderFilters(){
+  const el=document.getElementById('filters');
+  el.innerHTML=CATEGORIES.map(c=>`<button class="chip ${c.id===activeFilter?'active':''}" data-cat="${c.id}">${c.label}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(ch=>{
+    ch.addEventListener('click',()=>{
+      activeFilter=ch.dataset.cat;
+      renderFilters();
+      renderIdeas();
+    });
+  });
+}
+function ideaCard(i){
+  const idx=IDEAS.indexOf(i);
+  const isFav=favs.includes(idx);
+  const tags=i.tags.map(t=>{
+    const cls=t[0]==='alto'?'gold':(t[0]==='agricola'?'green':'');
+    return `<span class="idea-tag ${cls}">${t[1]}</span>`;
+  }).join('');
+  return `<div class="idea" data-idx="${idx}">
+    <div class="idea-top">
+      <div class="idea-emoji">${i.emoji}</div>
+      <button class="idea-fav ${isFav?'active':''}" data-fav="${idx}" title="Favoritar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </button>
+    </div>
+    <h3>${i.title}</h3>
+    <p>${i.desc}</p>
+    <div class="idea-tags">${tags}</div>
+    <div class="idea-meta"><span>Potencial</span><b>${i.pot}</b></div>
+  </div>`;
+}
+function renderIdeas(){
+  const grid=document.getElementById('ideasGrid');
+  const list=activeFilter==='all'?IDEAS:IDEAS.filter(i=>i.tags.some(t=>t[0]===activeFilter));
+  grid.innerHTML=list.map(ideaCard).join('');
+  attachIdeaHandlers(grid);
+}
+function attachIdeaHandlers(grid){
+  grid.querySelectorAll('.idea').forEach(el=>{
+    el.addEventListener('click',e=>{
+      if(e.target.closest('.idea-fav')) return;
+      const idx=parseInt(el.dataset.idx,10);
+      const i=IDEAS[idx];
+      exploredCount++;
+      addHistory(i.emoji,`Abriu: ${i.title}`);
+      saveState();
+      updateStats();
+      toast(i.emoji,`A abrir: ${i.title}`);
+    });
+  });
+  grid.querySelectorAll('.idea-fav').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const idx=parseInt(btn.dataset.fav,10);
+      if(favs.includes(idx)){
+        favs=favs.filter(f=>f!==idx);
+        toast('💔','Removido dos favoritos');
+      } else {
+        favs.push(idx);
+        toast('⭐','Adicionado aos favoritos');
+      }
+      saveState();
+      renderIdeas();
+      renderFavs();
+      updateStats();
+    });
+  });
+}
+function renderFavs(){
+  const grid=document.getElementById('favsGrid');
+  if(favs.length===0){
+    grid.innerHTML=`<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--txt-3);font-size:13px;">Ainda não tens favoritos. Explora a Biblioteca de Ideias e guarda as tuas preferidas. ⭐</div>`;
+    return;
+  }
+  grid.innerHTML=favs.map(idx=>ideaCard(IDEAS[idx])).join('');
+  attachIdeaHandlers(grid);
+}
+
+/* ============================================================
+   PLANOS / CONTRATOS
+   ============================================================ */
+const PLANS=[
+  {emoji:'📄',title:'Plano de Negócio Completo',desc:'Estrutura de 12 secções: sumário, mercado, produto, financeiro e mais.',tags:[['Modelo'],['DOCX']],pot:'Grátis'},
+  {emoji:'📑',title:'Contrato de Prestação de Serviços',desc:'Modelo pronto a personalizar para freelancers e agências.',tags:[['Contrato'],['PDF']],pot:'Grátis'},
+  {emoji:'🤝',title:'Contrato de Parceria Comercial',desc:'Define papéis, lucros e responsabilidades entre sócios.',tags:[['Contrato'],['DOCX']],pot:'Grátis'},
+  {emoji:'🧾',title:'Proposta Comercial Premium',desc:'Template elegante para apresentar serviços a clientes.',tags:[['Proposta'],['PDF']],pot:'Grátis'},
+  {emoji:'✅',title:'Checklist de Lançamento',desc:'Passo a passo para validar uma ideia em 14 dias.',tags:[['Guia'],['PDF']],pot:'Grátis'},
+  {emoji:'📊',title:'Modelo Financeiro em Excel',desc:'Folha pronta para projeções mensais e anuais.',tags:[['Ferramenta'],['XLSX']],pot:'Grátis'}
+];
+function renderPlans(){
+  const g=document.getElementById('plansGrid');
+  g.innerHTML=PLANS.map(p=>`
+    <div class="idea" onclick="toast('${p.emoji}','A abrir modelo: ${p.title}')">
+      <div class="idea-top"><div class="idea-emoji">${p.emoji}</div></div>
+      <h3>${p.title}</h3><p>${p.desc}</p>
+      <div class="idea-tags">${p.tags.map(t=>`<span class="idea-tag">${t[0]}</span>`).join('')}</div>
+      <div class="idea-meta"><span>Formato</span><b>${p.tags[1][0]}</b></div>
+    </div>
+  `).join('');
+}
+renderPlans();
+
+/* ============================================================
+   DOWNLOADS
+   ============================================================ */
+const DOWNLOADS=[
+  {icon:'📘',title:'Guia do Empreendedor 2025.pdf',desc:'4.8 MB · Atualizado esta semana'},
+  {icon:'📊',title:'Modelo Financeiro.xlsx',desc:'1.2 MB · Projeções prontas'},
+  {icon:'📄',title:'Contrato de Serviços.docx',desc:'340 KB · Personalizável'},
+  {icon:'📑',title:'Proposta Comercial.pdf',desc:'820 KB · Design profissional'},
+  {icon:'✅',title:'Checklist de Lançamento.pdf',desc:'210 KB · 14 dias'},
+  {icon:'📁',title:'Pacote Planos de Negócio.zip',desc:'12 MB · 5 modelos completos'}
+];
+function renderDownloads(){
+  const el=document.getElementById('downloadsList');
+  el.innerHTML=DOWNLOADS.map(d=>`
+    <div class="dl-item">
+      <div class="dl-icon">${d.icon}</div>
+      <div class="dl-info"><b>${d.title}</b><span>${d.desc}</span></div>
+      <button class="btn-ghost" onclick="toast('⬇️','Download iniciado')">Baixar</button>
+    </div>
+  `).join('');
+}
+renderDownloads();
+
+/* ============================================================
+   HISTÓRICO
+   ============================================================ */
+function addHistory(icon,text){
+  history.unshift({icon,text,time:Date.now()});
+  if(history.length>20) history.pop();
+  saveState();
+  renderHistory();
+}
+function renderHistory(){
+  const el=document.getElementById('historyList');
+  if(history.length===0){
+    el.innerHTML=`<div style="padding:30px;text-align:center;color:var(--txt-3);font-size:13px;">Sem atividade recente.</div>`;
+    return;
+  }
+  el.innerHTML=history.map(h=>{
+    const d=Math.floor((Date.now()-h.time)/60000);
+    let t='agora';
+    if(d>0 && d<60) t=`há ${d} min`;
+    else if(d>=60 && d<1440) t=`há ${Math.floor(d/60)} h`;
+    else if(d>=1440) t=`há ${Math.floor(d/1440)} d`;
+    return `<div class="history-item">
+      <div class="history-icon">${h.icon}</div>
+      <div class="history-body"><b>${h.text}</b></div>
+      <div class="history-time">${t}</div>
+    </div>`;
+  }).join('');
+}
+renderHistory();
+
+/* ============================================================
+   MISSÕES
+   ============================================================ */
+const MISSIONS=[
+  {icon:'🎯',title:'Explorar 5 ideias',desc:'Abre 5 ideias na biblioteca',progress:60,xp:100},
+  {icon:'⭐',title:'Guardar 3 favoritos',desc:'Adiciona 3 ideias aos favoritos',progress:33,xp:80},
+  {icon:'💬',title:'Falar com a IA',desc:'Envia uma mensagem à IA de negócios',progress:100,xp:120},
+  {icon:'🧮',title:'Usar a calculadora',desc:'Simula um negócio na calculadora',progress:100,xp:90},
+  {icon:'📥',title:'Descarregar 1 recurso',desc:'Faz download de um modelo',progress:0,xp:70}
+];
+function renderMissions(){
+  const el=document.getElementById('missionsList');
+  el.innerHTML=MISSIONS.map(m=>`
+    <div class="mission">
+      <div class="mission-icon">${m.icon}</div>
+      <div class="mission-body">
+        <b>${m.title}</b>
+        <span>${m.desc}</span>
+        <div class="mission-progress"><div class="mission-progress-fill" style="width:${m.progress}%"></div></div>
+      </div>
+      <div class="mission-xp">+${m.xp} XP</div>
+    </div>
+  `).join('');
+}
+renderMissions();
+
+/* ============================================================
+   CONQUISTAS
+   ============================================================ */
+const ACH=[
+  {icon:'🏆',title:'Primeiro Passo',desc:'Entrou na Área VIP',unlocked:true},
+  {icon:'💡',title:'Explorador',desc:'Abriu a Biblioteca',unlocked:true},
+  {icon:'⭐',title:'Colecionador',desc:'Guardou 3 favoritos',unlocked:true},
+  {icon:'🧠',title:'Mente Curiosa',desc:'Falou com a IA',unlocked:true},
+  {icon:'💎',title:'Calculista',desc:'Usou a calculadora',unlocked:false},
+  {icon:'📥',title:'Recursos',desc:'Baixou 5 modelos',unlocked:false},
+  {icon:'🔥',title:'Consistência',desc:'7 dias consecutivos',unlocked:false},
+  {icon:'🚀',title:'Empreendedor',desc:'Nível 10',unlocked:false},
+  {icon:'👑',title:'Empresário',desc:'Nível 20',unlocked:false},
+  {icon:'🌍',title:'Global',desc:'Explorou todas as categorias',unlocked:false},
+  {icon:'🏅',title:'Mestre',desc:'Todas as missões concluídas',unlocked:false},
+  {icon:'💜',title:'Lendário',desc:'Nível 50',unlocked:false}
+];
+function renderAch(){
+  const el=document.getElementById('achGrid');
+  el.innerHTML=ACH.map(a=>`
+    <div class="ach ${a.unlocked?'unlocked':'locked'}">
+      <div class="ach-icon">${a.icon}</div>
+      <div><b>${a.title}</b><span>${a.desc}</span></div>
+      ${a.unlocked?`<div class="ach-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>`:''}
+    </div>
+  `).join('');
+}
+renderAch();
+
+/* ============================================================
+   RANKING
+   ============================================================ */
+const RANKING=[
+  {name:'Ana Silva',xp:2450,pos:1},
+  {name:'João Manuel',xp:2210,pos:2},
+  {name:'Membro Premium (tu)',xp:1680,pos:3,me:true},
+  {name:'Carla Dias',xp:1450,pos:4},
+  {name:'Rui Costa',xp:1320,pos:5},
+  {name:'Beatriz Nunes',xp:1180,pos:6},
+  {name:'Pedro Tavares',xp:1050,pos:7}
+];
+function renderRanking(){
+  const el=document.getElementById('rankingList');
+  el.innerHTML=RANKING.map(r=>{
+    let cls='', medal='';
+    if(r.pos===1){cls='gold';medal='🥇';}
+    else if(r.pos===2){cls='silver';medal='🥈';}
+    else if(r.pos===3){cls='bronze';medal='🥉';}
+    return `<div class="rank-row ${r.me?'me':''}">
+      <div class="rank-pos ${cls}">${r.pos}</div>
+      <div class="rank-name">${medal} ${r.name}</div>
+      <div class="rank-xp">${r.xp.toLocaleString('pt-PT')} XP</div>
+    </div>`;
+  }).join('');
+}
+renderRanking();
+
+/* ============================================================
+   CALENDÁRIO
+   ============================================================ */
+let calDate=new Date();
+const eventDays=[5,10,15,20,25,30];
+function renderCalendar(){
+  const y=calDate.getFullYear(),m=calDate.getMonth();
+  const names=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  document.getElementById('calMonth').textContent=`${names[m]} ${y}`;
+  const first=new Date(y,m,1).getDay();
+  const days=new Date(y,m+1,0).getDate();
+  const prev=new Date(y,m,0).getDate();
+  const grid=document.getElementById('calGrid');
+  const dows=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  let html=dows.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  for(let i=first-1;i>=0;i--) html+=`<div class="cal-day other">${prev-i}</div>`;
+  const today=new Date();
+  for(let d=1;d<=days;d++){
+    const isT=d===today.getDate()&&m===today.getMonth()&&y===today.getFullYear();
+    const hasE=eventDays.includes(d);
+    html+=`<div class="cal-day ${isT?'today':''} ${hasE?'event':''}" onclick="toast('🗓️','Dia ${d} selecionado')">${d}</div>`;
+  }
+  const tot=first+days, rem=(7-(tot%7))%7;
+  for(let i=1;i<=rem;i++) html+=`<div class="cal-day other">${i}</div>`;
+  grid.innerHTML=html;
+}
+document.getElementById('calPrev').addEventListener('click',()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar();});
+document.getElementById('calNext').addEventListener('click',()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar();});
+
+/* ============================================================
+   CALCULADORA
+   ============================================================ */
+function updateCalc(){
+  const cost=parseFloat(document.getElementById('calcCost').value)||0;
+  const price=parseFloat(document.getElementById('calcPrice').value)||0;
+  const unitCost=parseFloat(document.getElementById('calcUnitCost').value)||0;
+  const units=parseFloat(document.getElementById('calcUnits').value)||0;
+  const fixed=parseFloat(document.getElementById('calcFixed').value)||0;
+  const revenue=price*units;
+  const varCost=unitCost*units;
+  const margin=price-unitCost;
+  const monthly=revenue-varCost-fixed;
+  const yearly=monthly*12;
+  const fmt=n=>Math.round(n).toLocaleString('pt-PT')+' Kz';
+  document.getElementById('calcMonthly').textContent=fmt(monthly);
+  document.getElementById('calcYearly').textContent=fmt(yearly);
+  document.getElementById('calcRevenue').textContent=fmt(revenue);
+  document.getElementById('calcVarCost').textContent=fmt(varCost);
+  document.getElementById('calcMargin').textContent=fmt(margin);
+  const breakEven=margin>0?Math.ceil(fixed/margin):null;
+  document.getElementById('calcBreak').textContent=breakEven?`${breakEven} unidades/mês`:'—';
+  const roi=monthly>0?`${Math.round(cost/monthly*10)/10} meses`:'—';
+  document.getElementById('calcROI').textContent=roi;
+}
+['calcCost','calcPrice','calcUnitCost','calcUnits','calcFixed'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',updateCalc);
+});
+updateCalc();
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+const FAQ=[
+  {q:'Como funciona o acesso vitalício?',a:'O acesso é único e vitalício. Depois de comprar, recebes a chave e podes entrar sempre que quiseres nesta Área VIP.'},
+  {q:'As ideias são atualizadas?',a:'Sim. Novas ideias, planos e recursos são adicionados regularmente, sem custo adicional.'},
+  {q:'Posso partilhar a minha chave?',a:'Não. A chave é pessoal e intransmissível. Partilhá-la pode levar ao bloqueio da conta.'},
+  {q:'Como uso a IA de negócios?',a:'No menu "IA de Negócios", descreve o teu contexto (dinheiro, tempo, skills) e a IA sugere ideias adaptadas.'},
+  {q:'Os modelos são editáveis?',a:'Sim. Os ficheiros vêm em DOCX, XLSX e PDF para poderes personalizar.'},
+  {q:'Como obtenho suporte?',a:'Como membro Premium tens suporte prioritário com resposta em menos de 24h na secção FAQ & Suporte.'}
+];
+function renderFaq(){
+  const el=document.getElementById('faqList');
+  el.innerHTML=FAQ.map((f,i)=>`
+    <div class="faq-item" data-i="${i}">
+      <div class="faq-q">${f.q}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('');
+  el.querySelectorAll('.faq-item').forEach(it=>{
+    it.addEventListener('click',()=>it.classList.toggle('open'));
+  });
+}
+renderFaq();
+
+/* ============================================================
+   IA DE NEGÓCIOS
+   ============================================================ */
+const aiMessages=document.getElementById('aiMessages');
+const aiInput=document.getElementById('aiInput');
+const aiSend=document.getElementById('aiSend');
+
+function aiReply(text){
+  const q=text.toLowerCase();
+  if(q.includes('pouco dinheiro')||q.includes('sem dinheiro')||q.includes('sem investimento')){
+    return 'Com pouco dinheiro, aposta em serviços: 🧃 sumos naturais, 📱 reparação de telemóveis, 💅 beleza ao domicílio, 📚 eBooks digitais ou 🎨 design freelance. Todos começam com menos de 20.000 Kz.';
+  }
+  if(q.includes('angola')){
+    return 'Em Angola destacam-se: 🚚 entregas locais, 🍞 padaria artesanal, 🐔 criação de galinhas, 🧺 lavandaria de bairro, 🖨️ impressão digital e 🌽 milho. Alta procura local.';
+  }
+  if(q.includes('digital')||q.includes('online')){
+    return 'Negócios digitais sem custo: 🎨 design freelance, 📹 edição de vídeos, 🎓 explicações online, 📝 apontamentos digitais, 📣 gestão de redes sociais. Usa apenas o telemóvel.';
+  }
+  if(q.includes('ia')||q.includes('inteligência artificial')){
+    return 'Com IA podes: 🤖 criar conteúdo para clientes, 🎯 automação de atendimento, 🧪 packs de prompts, 📊 análise de dados, 🎓 formação em IA para iniciantes. Setor em explosão.';
+  }
+  if(q.includes('estudante')){
+    return 'Para estudantes: 📚 venda de eBooks, 🎓 explicações, 📝 apontamentos digitais, 🎮 conteúdo gaming, 💻 freelancing em design e 🎨 arte digital. Compatível com horário escolar.';
+  }
+  if(q.includes('agrícola')||q.includes('agric')){
+    return 'Negócios agrícolas lucrativos: 🐔 galinhas poedeiras, 🐟 piscicultura, 🥬 hidroponia urbana, 🍯 mel natural, 🌻 girassol para óleo. Alta procura em Angola.';
+  }
+  if(q.includes('plano')||q.includes('negócio')){
+    return 'Plano de 1 página:\n• Problema que resolves\n• Cliente ideal\n• Oferta + preço\n• Como chegas ao cliente\n• Custo inicial\n• Projeção mensal\n\nQueres que detalhe algum ponto?';
+  }
+  if(q.includes('olá')||q.includes('ola')||q.includes('oi')){
+    return 'Olá! Diz-me o teu contexto (dinheiro, tempo, skills) e eu sugiro negócios adaptados. 💡';
+  }
+  if(q.includes('obrigad')){
+    return 'Sempre ao teu serviço. Boa sorte com o teu negócio! 🚀';
+  }
+  return 'Interessante! Para eu sugerir o negócio ideal, diz-me: quanto podes investir, quanto tempo tens por dia e que skills já tens.';
+}
+function addAIMessage(who,text){
+  const el=document.createElement('div');
+  el.className='ai-msg'+(who==='user'?' user':'');
+  el.innerHTML=`<span class="who">${who==='user'?'Tu':'IA'}</span><span class="txt">${text.replace(/\n/g,'<br>')}</span>`;
+  aiMessages.appendChild(el);
+  aiMessages.scrollTop=aiMessages.scrollHeight;
+}
+function sendAI(){
+  const v=aiInput.value.trim();
+  if(!v) return;
+  addAIMessage('user',v);
+  aiInput.value='';
+  setTimeout(()=>addAIMessage('bot',aiReply(v)),600);
+}
+aiSend.addEventListener('click',sendAI);
+aiInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendAI();});
+function aiQuick(text){
+  aiInput.value=text;
+  sendAI();
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function toast(icon,msg){
+  const wrap=document.getElementById('toastWrap');
+  const el=document.createElement('div');
+  el.className='toast';
+  el.innerHTML=`<div class="t-icon">${icon}</div><div>${msg}</div>`;
+  wrap.appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),400);},3200);
+}
+
+/* ============================================================
+   NOTIFICAÇÕES
+   ============================================================ */
+const NOTIFS=[
+  {icon:'🎉',title:'Nova ideia adicionada',text:'Reparação de telemóveis',time:'agora'},
+  {icon:'📚',title:'Novo guia disponível',text:'Guia do Empreendedor 2025',time:'2 h'},
+  {icon:'🏆',title:'Conquista desbloqueada',text:'Explorador',time:'5 h'},
+  {icon:'💬',title:'Resposta do suporte',text:'O teu pedido foi atendido',time:'ontem'}
+];
+document.getElementById('notifBtn').addEventListener('click',e=>{
+  e.stopPropagation();
+  toast('🔔',`Tens ${NOTIFS.length} notificações novas`);
+});
+
+/* ============================================================
+   STATS
+   ============================================================ */
+function updateStats(){
+  const ei=document.getElementById('stIdeas');
+  const ef=document.getElementById('stFavs');
+  if(ei) ei.textContent=exploredCount;
+  if(ef) ef.textContent=favs.length;
+}
+
+/* ============================================================
+   COMMAND PALETTE
+   ============================================================ */
+const pagesList=[
+  {id:'dashboard',label:'Dashboard',icon:'📊',key:'dashboard início home'},
+  {id:'ideias',label:'Biblioteca de Ideias',icon:'💡',key:'ideias biblioteca negócios'},
+  {id:'ia',label:'IA de Negócios',icon:'🧠',key:'ia inteligência chat'},
+  {id:'calculadora',label:'Calculadora de Lucro',icon:'🧮',key:'calculadora lucro'},
+  {id:'planos',label:'Planos & Contratos',icon:'📄',key:'planos contratos modelos'},
+  {id:'downloads',label:'Downloads',icon:'⬇️',key:'downloads ficheiros'},
+  {id:'favoritos',label:'Favoritos',icon:'⭐',key:'favoritos guardados'},
+  {id:'historico',label:'Histórico',icon:'🕐',key:'histórico atividade'},
+  {id:'missoes',label:'Missões Semanais',icon:'🎯',key:'missões xp'},
+  {id:'conquistas',label:'Conquistas',icon:'🏆',key:'conquistas medalhas'},
+  {id:'ranking',label:'Ranking',icon:'📈',key:'ranking top membros'},
+  {id:'calendario',label:'Calendário',icon:'🗓️',key:'calendário desafios'},
+  {id:'perfil',label:'Perfil Premium',icon:'👤',key:'perfil conta'},
+  {id:'certificado',label:'Certificado VIP',icon:'📜',key:'certificado vip'},
+  {id:'faq',label:'FAQ & Suporte',icon:'❓',key:'faq suporte ajuda'}
+];
+const cmdOverlay=document.getElementById('cmdOverlay');
+const cmdInput=document.getElementById('cmdInput');
+const cmdResults=document.getElementById('cmdResults');
+let cmdIdx=0, cmdFiltered=pagesList;
+
+function renderCmd(query=''){
+  const q=query.toLowerCase().trim();
+  cmdFiltered=pagesList.filter(p=>!q||p.label.toLowerCase().includes(q)||p.key.includes(q));
+  if(cmdFiltered.length===0){
+    cmdResults.innerHTML=`<div style="padding:24px;text-align:center;color:var(--txt-3);font-size:12.5px;">Sem resultados</div>`;
+    return;
+  }
+  cmdIdx=0;
+  cmdResults.innerHTML=cmdFiltered.map((p,i)=>`
+    <div class="cmd-item ${i===0?'hl':''}" data-id="${p.id}" data-idx="${i}">
+      <div class="ci-icon">${p.icon}</div><b>${p.label}</b><span>↵</span>
+    </div>
+  `).join('');
+  cmdResults.querySelectorAll('.cmd-item').forEach(el=>{
+    el.addEventListener('click',()=>{go(el.dataset.id);closeCmd();});
+  });
+}
+function openCmd(){
+  cmdOverlay.classList.add('open');
+  cmdInput.value='';
+  renderCmd('');
+  setTimeout(()=>cmdInput.focus(),50);
+}
+function closeCmd(){cmdOverlay.classList.remove('open');}
+document.getElementById('searchTrigger').addEventListener('click',openCmd);
+cmdOverlay.addEventListener('click',e=>{if(e.target===cmdOverlay)closeCmd();});
+cmdInput.addEventListener('input',e=>renderCmd(e.target.value));
+cmdInput.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeCmd();
+  if(e.key==='ArrowDown'){e.preventDefault();cmdIdx=Math.min(cmdIdx+1,cmdFiltered.length-1);updateHL();}
+  if(e.key==='ArrowUp'){e.preventDefault();cmdIdx=Math.max(cmdIdx-1,0);updateHL();}
+  if(e.key==='Enter'){e.preventDefault();if(cmdFiltered[cmdIdx]){go(cmdFiltered[cmdIdx].id);closeCmd();}}
+});
+function updateHL(){
+  cmdResults.querySelectorAll('.cmd-item').forEach((el,i)=>{
+    el.classList.toggle('hl',i===cmdIdx);
+    if(i===cmdIdx)el.scrollIntoView({block:'nearest'});
+  });
+}
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+    e.preventDefault();
+    if(cmdOverlay.classList.contains('open'))closeCmd();else openCmd();
+  }
+  if(e.key==='Escape')closeCmd();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderFilters();
+renderIdeas();
+renderFavs();
+renderCalendar();
+updateStats();
+</script>
+</body>
+</html>
